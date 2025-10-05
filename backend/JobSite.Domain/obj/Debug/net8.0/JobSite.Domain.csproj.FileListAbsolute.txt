@@ -1,0 +1,12 @@
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\bin\Debug\net8.0\JobSite.Domain.deps.json
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\bin\Debug\net8.0\JobSite.Domain.dll
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\bin\Debug\net8.0\JobSite.Domain.pdb
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.csproj.AssemblyReference.cache
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.AssemblyInfoInputs.cache
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.AssemblyInfo.cs
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.csproj.CoreCompileInputs.cache
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.dll
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\refint\JobSite.Domain.dll
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\JobSite.Domain.pdb
+C:\Users\amami\github\site-emploie\backend\JobSite.Domain\obj\Debug\net8.0\ref\JobSite.Domain.dll
