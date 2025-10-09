@@ -21,6 +21,10 @@ builder.Services.Configure<MongoDbSettings>(
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection("JwtSettings"));
 
+// Configure Google Auth Settings
+builder.Services.Configure<GoogleAuthSettings>(
+    builder.Configuration.GetSection("GoogleAuth"));
+
 // Register Repositories
 builder.Services.AddSingleton<IRepository<User>>(sp =>
 {

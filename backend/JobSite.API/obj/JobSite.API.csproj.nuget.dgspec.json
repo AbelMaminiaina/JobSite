@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.API\\JobSite.API.csproj": {}
+    "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.api\\JobSite.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.API\\JobSite.API.csproj": {
+    "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.api\\JobSite.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.API\\JobSite.API.csproj",
+        "projectUniqueName": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.api\\JobSite.API.csproj",
         "projectName": "JobSite.API",
-        "projectPath": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.API\\JobSite.API.csproj",
+        "projectPath": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.api\\JobSite.API.csproj",
         "packagesPath": "C:\\Users\\amami\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.API\\obj\\",
+        "outputPath": "C:\\Users\\amami\\GitHub\\site-emploie\\backend\\JobSite.api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -143,6 +143,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Google.Apis.Auth": {
+              "target": "Package",
+              "version": "[1.71.0, )"
+            },
             "Microsoft.Extensions.Options": {
               "target": "Package",
               "version": "[9.0.9, )"

@@ -12,7 +12,7 @@ interface JobListProps {
 }
 
 const JobList = ({ searchQuery: _searchQuery, location: _location }: JobListProps) => {
-  const { jobs: apiJobs, companies, loading, error } = useJobs()
+  const { jobs: apiJobs, loading, error } = useJobs()
   const [selectedJob, setSelectedJob] = useState<string | null>(null)
   const detailContainerRef = useRef<HTMLDivElement>(null)
 

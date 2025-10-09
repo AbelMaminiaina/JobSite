@@ -76,9 +76,9 @@ class ApiService {
     options: RequestInit = {}
   ): Promise<T> {
     const url = `${API_BASE_URL}${endpoint}`;
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      ...options.headers,
+      ...(options.headers as Record<string, string>),
     };
 
     const token = this.getToken();
@@ -113,6 +113,15 @@ class ApiService {
     const response = await this.request<AuthResponse>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(data),
+    });
+    this.setToken(response.token);
+    return response;
+  }
+
+  async googleLogin(idToken: string): Promise<AuthResponse> {
+    const response = await this.request<AuthResponse>('/auth/google-login', {
+      method: 'POST',
+      body: JSON.stringify({ idToken }),
     });
     this.setToken(response.token);
     return response;

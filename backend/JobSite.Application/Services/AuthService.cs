@@ -1,3 +1,4 @@
+using Google.Apis.Auth;
 using JobSite.Application.Configuration;
 using JobSite.Application.DTOs.Auth;
 using JobSite.Application.Interfaces;
@@ -13,17 +14,20 @@ public class AuthService : IAuthService
     private readonly IPasswordHashService _passwordHashService;
     private readonly IJwtTokenService _jwtTokenService;
     private readonly JwtSettings _jwtSettings;
+    private readonly GoogleAuthSettings _googleAuthSettings;
 
     public AuthService(
         IRepository<User> userRepository,
         IPasswordHashService passwordHashService,
         IJwtTokenService jwtTokenService,
-        IOptions<JwtSettings> jwtSettings)
+        IOptions<JwtSettings> jwtSettings,
+        IOptions<GoogleAuthSettings> googleAuthSettings)
     {
         _userRepository = userRepository;
         _passwordHashService = passwordHashService;
         _jwtTokenService = jwtTokenService;
         _jwtSettings = jwtSettings.Value;
+        _googleAuthSettings = googleAuthSettings.Value;
     }
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto registerDto)
@@ -81,6 +85,10 @@ public class AuthService : IAuthService
             throw new UnauthorizedAccessException("Invalid email or password.");
         }
 
+        // Update last login time
+        user.LastLoginAt = DateTime.UtcNow;
+        await _userRepository.UpdateAsync(user.Id, user);
+
         // Generate JWT token
         var token = _jwtTokenService.GenerateToken(user);
 
@@ -94,5 +102,80 @@ public class AuthService : IAuthService
             Role = user.Role.ToString(),
             ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpirationInMinutes)
         };
+    }
+
+    public async Task<AuthResponseDto> GoogleLoginAsync(GoogleLoginDto googleLoginDto)
+    {
+        try
+        {
+            // Validate the Google ID token
+            var validationSettings = new GoogleJsonWebSignature.ValidationSettings
+            {
+                Audience = new[] { _googleAuthSettings.ClientId }
+            };
+
+            var payload = await GoogleJsonWebSignature.ValidateAsync(googleLoginDto.IdToken, validationSettings);
+
+            if (payload == null)
+            {
+                throw new UnauthorizedAccessException("Invalid Google token.");
+            }
+
+            // Check if user exists
+            var users = await _userRepository.FindAsync(u => u.Email == payload.Email);
+            var user = users.FirstOrDefault();
+
+            if (user == null)
+            {
+                // Create new user from Google account
+                user = new User
+                {
+                    FirstName = payload.GivenName ?? "",
+                    LastName = payload.FamilyName ?? "",
+                    Email = payload.Email,
+                    GoogleId = payload.Subject,
+                    AuthProvider = "Google",
+                    ProfilePictureUrl = payload.Picture,
+                    Role = UserRole.Candidate, // Default role
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
+                await _userRepository.CreateAsync(user);
+            }
+            else
+            {
+                // Update existing user with Google info if not already set
+                if (string.IsNullOrEmpty(user.GoogleId))
+                {
+                    user.GoogleId = payload.Subject;
+                    user.AuthProvider = "Google";
+                    user.ProfilePictureUrl = payload.Picture;
+                    user.UpdatedAt = DateTime.UtcNow;
+                }
+
+                // Update last login time
+                user.LastLoginAt = DateTime.UtcNow;
+                await _userRepository.UpdateAsync(user.Id, user);
+            }
+
+            // Generate JWT token
+            var token = _jwtTokenService.GenerateToken(user);
+
+            return new AuthResponseDto
+            {
+                Token = token,
+                UserId = user.Id,
+                Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Role = user.Role.ToString(),
+                ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpirationInMinutes)
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new UnauthorizedAccessException($"Google authentication failed: {ex.Message}");
+        }
     }
 }

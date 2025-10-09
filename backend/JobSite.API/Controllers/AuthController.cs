@@ -50,4 +50,22 @@ public class AuthController : ControllerBase
             return StatusCode(500, new { message = "An error occurred during login.", error = ex.Message });
         }
     }
+
+    [HttpPost("google-login")]
+    public async Task<ActionResult<AuthResponseDto>> GoogleLogin([FromBody] GoogleLoginDto googleLoginDto)
+    {
+        try
+        {
+            var result = await _authService.GoogleLoginAsync(googleLoginDto);
+            return Ok(result);
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(new { message = ex.Message });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = "An error occurred during Google login.", error = ex.Message });
+        }
+    }
 }

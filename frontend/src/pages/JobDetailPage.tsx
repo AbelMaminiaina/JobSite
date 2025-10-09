@@ -14,7 +14,21 @@ const mockJobs = [
     salary: '45k - 60k €',
     easyApply: true,
     sponsored: false,
-    postedTime: 'Il y a 2 jours'
+    postedTime: 'Il y a 2 jours',
+    description: ['Nous recherchons un développeur Full Stack pour rejoindre notre équipe.', 'Vous travaillerez sur des projets innovants.'],
+    qualifications: [
+      { name: 'React', matched: true },
+      { name: 'Node.js', matched: true },
+      { name: 'TypeScript', matched: false }
+    ],
+    companyInfo: {
+      size: 'De 1 001 à 5 000 employés',
+      founded: '2010',
+      type: 'Entreprise privée',
+      industry: 'Technologie',
+      sector: 'IT',
+      revenue: 'Non spécifié'
+    }
   },
   {
     id: '2',
@@ -26,7 +40,20 @@ const mockJobs = [
     salary: '40k - 55k €',
     easyApply: true,
     sponsored: true,
-    postedTime: 'Il y a 5 jours'
+    postedTime: 'Il y a 5 jours',
+    description: ['Rejoignez notre startup en pleine croissance.', 'Développez des interfaces utilisateur modernes.'],
+    qualifications: [
+      { name: 'React', matched: true },
+      { name: 'JavaScript', matched: true }
+    ],
+    companyInfo: {
+      size: 'De 51 à 200 employés',
+      founded: '2018',
+      type: 'Startup',
+      industry: 'Technologie',
+      sector: 'IT',
+      revenue: 'Non spécifié'
+    }
   }
 ]
 
